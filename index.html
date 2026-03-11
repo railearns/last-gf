@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter for Yaya 💌</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --pink: #ff6b8a;
+    --yellow: #ffe066;
+    --mint: #7ee8c0;
+    --peach: #ffb347;
+    --bg: #fff5f7;
+    --dark: #2d1a2e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    font-family: 'Nunito', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>🌸</text></svg>") 16 16, auto;
+  }
+
+  /* Floating background emojis */
+  .floaters {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+  .floater {
+    position: absolute;
+    font-size: 1.5rem;
+    animation: floatUp linear infinite;
+    opacity: 0.18;
+  }
+  @keyframes floatUp {
+    0%   { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+    10%  { opacity: 0.18; }
+    90%  { opacity: 0.18; }
+    100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Envelope intro */
+  #envelope-screen {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ffe0ec 0%, #ffd6f5 50%, #d6eaff 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  #envelope-screen.hide {
+    opacity: 0;
+    transform: scale(1.1);
+    pointer-events: none;
+  }
+
+  .envelope-wrap {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  .envelope-wrap:hover { transform: scale(1.05) rotate(-1deg); }
+  .envelope-wrap:active { transform: scale(0.97); }
+
+  .envelope {
+    width: 260px;
+    height: 180px;
+    background: #fff0f5;
+    border-radius: 8px;
+    border: 3px solid var(--pink);
+    position: relative;
+    box-shadow: 0 12px 40px rgba(255,107,138,0.25), 0 2px 8px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .envelope::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 90px;
+    background: linear-gradient(135deg, #ffb3c6 50%, transparent 50%),
+                linear-gradient(-135deg, #ffb3c6 50%, transparent 50%);
+    background-size: 130px 90px;
+    background-position: left top, right top;
+    background-repeat: no-repeat;
+    border-bottom: 2px solid var(--pink);
+    animation: flapWiggle 2s ease-in-out infinite;
+    transform-origin: top center;
+  }
+  @keyframes flapWiggle {
+    0%, 100% { transform: rotateX(0deg); }
+    50%       { transform: rotateX(15deg); }
+  }
+  .heart-seal {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    animation: heartbeat 1.2s ease-in-out infinite;
+    z-index: 2;
+  }
+  @keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50%       { transform: translate(-50%, -50%) scale(1.2); }
+  }
+
+  .open-hint {
+    margin-top: 24px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--pink);
+    font-weight: 700;
+    animation: bounce 1s ease-in-out infinite;
+    text-align: center;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  /* Main letter */
+  #letter-screen {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease 0.2s, transform 0.8s ease 0.2s;
+  }
+  #letter-screen.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .paper {
+    background: white;
+    border-radius: 18px;
+    padding: 50px 48px 60px;
+    box-shadow:
+      0 20px 60px rgba(255,107,138,0.12),
+      0 4px 16px rgba(0,0,0,0.06),
+      inset 0 0 0 1px rgba(255,107,138,0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Ruled lines */
+  .paper::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      transparent,
+      transparent 39px,
+      rgba(255,107,138,0.08) 39px,
+      rgba(255,107,138,0.08) 40px
+    );
+    pointer-events: none;
+  }
+
+  .letter-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 36px;
+  }
+
+  .sticker {
+    font-size: 2.2rem;
+    animation: spin 4s linear infinite;
+    display: inline-block;
+  }
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  .sticker2 { animation-direction: reverse; animation-duration: 3s; }
+
+  .date-tag {
+    font-family: 'Caveat', cursive;
+    font-size: 1rem;
+    color: #bbb;
+    text-align: right;
+    line-height: 1.4;
+  }
+
+  h1.greeting {
+    font-family: 'Caveat', cursive;
+    font-size: 2.8rem;
+    color: var(--pink);
+    font-weight: 700;
+    margin-bottom: 28px;
+    line-height: 1.2;
+  }
+
+  .section {
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+    position: relative;
+    z-index: 1;
+  }
+  .section.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .lang-label {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+  .lang-en { background: #ffe0ec; color: var(--pink); }
+  .lang-karen { background: #d6eaff; color: #5588cc; }
+
+  p.text-en {
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    color: var(--dark);
+    line-height: 1.75;
+    margin-bottom: 6px;
+  }
+  p.text-karen {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    color: #5588cc;
+    line-height: 1.75;
+    font-style: italic;
+  }
+
+  /* Meme boxes */
+  .meme-box {
+    background: linear-gradient(135deg, #fff5cc, #ffe8d6);
+    border: 2.5px dashed var(--peach);
+    border-radius: 14px;
+    padding: 18px 22px;
+    text-align: center;
+    position: relative;
+  }
+  .meme-box .meme-emoji { font-size: 3rem; display: block; margin-bottom: 6px; }
+  .meme-box .meme-text {
+    font-family: 'Caveat', cursive;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #a04000;
+    line-height: 1.5;
+  }
+  .meme-box .meme-sub {
+    font-size: 0.85rem;
+    color: #c06030;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* Work doodle strip */
+  .doodle-strip {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+  .doodle-item {
+    background: #f5f0ff;
+    border: 2px solid #c9b3ff;
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #7755cc;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    animation: wiggle 2s ease-in-out infinite;
+  }
+  .doodle-item:nth-child(2) { animation-delay: 0.3s; background: #fff0f5; border-color: var(--pink); color: var(--pink); }
+  .doodle-item:nth-child(3) { animation-delay: 0.6s; background: #f0fff8; border-color: #55bb88; color: #336655; }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50%       { transform: rotate(1.5deg); }
+  }
+
+  .divider {
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: 6px;
+    margin: 8px 0;
+    opacity: 0.4;
+  }
+
+  /* Closing */
+  .closing {
+    margin-top: 40px;
+    text-align: right;
+  }
+  .closing p {
+    font-family: 'Caveat', cursive;
+    font-size: 1.6rem;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+  .closing .big-heart {
+    font-size: 3rem;
+    animation: heartbeat 1s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  /* Confetti button */
+  .confetti-btn {
+    display: block;
+    margin: 40px auto 0;
+    background: linear-gradient(135deg, var(--pink), var(--peach));
+    color: white;
+    border: none;
+    padding: 16px 36px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255,107,138,0.35);
+    transition: transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+  }
+  .confetti-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 32px rgba(255,107,138,0.4);
+  }
+  .confetti-btn:active { transform: scale(0.97); }
+
+  /* Confetti canvas */
+  #confetti-canvas {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  /* Tape strips */
+  .tape {
+    position: absolute;
+    width: 70px;
+    height: 22px;
+    background: rgba(255,230,102,0.65);
+    border-radius: 3px;
+    transform: rotate(-4deg);
+  }
+  .tape-tl { top: -8px; left: 30px; transform: rotate(-6deg); }
+  .tape-tr { top: -8px; right: 30px; transform: rotate(5deg); }
+
+  @media (max-width: 480px) {
+    .paper { padding: 36px 24px 48px; }
+    h1.greeting { font-size: 2.2rem; }
+    p.text-en { font-size: 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating background -->
+<div class="floaters" id="floaters"></div>
+
+<!-- Envelope screen -->
+<div id="envelope-screen" onclick="openLetter()">
+  <div class="envelope-wrap">
+    <div class="envelope">
+      <div class="heart-seal">💌</div>
+    </div>
+    <div class="tape tape-tl"></div>
+    <div class="tape tape-tr"></div>
+  </div>
+  <p class="open-hint">👆 Tap to open your letter, Yaya!</p>
+</div>
+
+<!-- Letter -->
+<div id="letter-screen">
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="paper">
+    <div class="tape tape-tl"></div>
+    <div class="tape tape-tr"></div>
+
+    <div class="letter-top">
+      <span class="sticker">🌸</span>
+      <div class="date-tag">To: Yaya 💕<br>From: Your Person 🌍</div>
+      <span class="sticker sticker2">✨</span>
+    </div>
+
+    <h1 class="greeting">Hey Yaya!! 👋😤</h1>
+
+    <!-- Section 1 -->
+    <div class="section" id="s1">
+      <span class="lang-label lang-en">English</span>
+      <p class="text-en">I know work today probably tried to DESTROY you. 😤<br>
+      Like, what did work even do for you? Nothing. Rude.</p>
+      <br>
+      <span class="lang-label lang-karen">Sgaw Karen</span>
+      <p class="text-karen">တ့ꩻလꩻ တꩻသꩻ ဆꩻကာꩻ နနꩻ ကꩻနꩻ 😤<br>
+      ဆꩻဝꩻ နနꩻ ကꩻဝꩻ ။ မꩻမꩻ !</p>
+    </div>
+
+    <div class="section" id="s2">
+      <div class="meme-box">
+        <span class="meme-emoji">😵‍💫</span>
+        <p class="meme-text">You after work:</p>
+        <p class="meme-sub">"I am tired, I am broken, someone feed me snacks"</p>
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <div class="section" id="s3">
+      <div class="doodle-strip">
+        <div class="doodle-item">💼 Work: Rude</div>
+        <div class="doodle-item">🧠 Your brain: Fried</div>
+        <div class="doodle-item">🛋️ You: Deserves rest</div>
+      </div>
+    </div>
+
+    <div class="divider">~ ~ ~</div>
+
+    <!-- Section 3 -->
+    <div class="section" id="s4">
+      <span class="lang-label lang-en">English</span>
+      <p class="text-en">But guess what? 🤔<br>
+      You survived ANOTHER day. That's honestly impressive. 🏆<br>
+      Not everyone can handle what you handle every day.</p>
+      <br>
+      <span class="lang-label lang-karen">Sgaw Karen</span>
+      <p class="text-karen">မꩻနꩻ သꩻနꩻ ကꩻဆꩻ တꩻ? 🤔<br>
+      နꩻ နနꩻ ဝꩻဆꩻ ဆꩻကာꩻ တꩻ ။ 🏆<br>
+      နꩻ မꩻ ဆꩻ နနꩻ မꩻဆꩻ ဝꩻ !</p>
+    </div>
+
+    <div class="section" id="s5">
+      <div class="meme-box">
+        <span class="meme-emoji">🐸☕</span>
+        <p class="meme-text">Yaya surviving the work day:</p>
+        <p class="meme-sub">"And that's none of my business... but I did it anyway."</p>
+      </div>
+    </div>
+
+    <div class="divider">~ ~ ~</div>
+
+    <!-- Section 4 -->
+    <div class="section" id="s6">
+      <span class="lang-label lang-en">English</span>
+      <p class="text-en">I'm so far away but I think about you every day. 🌍➡️💕<br>
+      When you're tired, just know someone out there is thinking:<br>
+      <em>"She's amazing and she doesn't even realize it."</em> 🥹</p>
+      <br>
+      <span class="lang-label lang-karen">Sgaw Karen</span>
+      <p class="text-karen">နꩻ ဆꩻ ဝꩻ မꩻ တꩻ နꩻ ကꩻဆꩻ ။ 🌍💕<br>
+      မꩻ နနꩻ ကꩻ နꩻ မꩻ ဆꩻဝꩻ :<br>
+      <em>"နꩻ မꩻဆꩻ ဝꩻ ။ မꩻမꩻ မꩻ !"</em> 🥹</p>
+    </div>
+
+    <!-- Section 5 -->
+    <div class="section" id="s7">
+      <div class="meme-box" style="background: linear-gradient(135deg, #ffe0f0, #f0e0ff);">
+        <span class="meme-emoji">🤌</span>
+        <p class="meme-text">Your energy even when exhausted:</p>
+        <p class="meme-sub">Still the main character. Always. No notes.</p>
+      </div>
+    </div>
+
+    <div class="divider">~ ~ ~</div>
+
+    <!-- Section 6 -->
+    <div class="section" id="s8">
+      <span class="lang-label lang-en">English</span>
+      <p class="text-en">So tonight, please do this for me: 🙏<br>
+      🛁 Rest your tired self.<br>
+      🍜 Eat something yummy.<br>
+      😴 Sleep like a champion.<br>
+      And know that I love you from wherever I am. 💌</p>
+      <br>
+      <span class="lang-label lang-karen">Sgaw Karen</span>
+      <p class="text-karen">နနꩻ ဆꩻ နꩻ မꩻ နနꩻ ကꩻ : 🙏<br>
+      🛁 နꩻ ဆꩻ ဝꩻ .<br>
+      🍜 နꩻ ဆꩻ မꩻ ။<br>
+      😴 နꩻ ကꩻဆꩻ ဝꩻ .<br>
+      မꩻ နနꩻ ကꩻ နꩻ ။ 💌</p>
+    </div>
+
+    <!-- Closing -->
+    <div class="section closing" id="s9">
+      <p>With all the love across the distance,</p>
+      <p style="font-size:1.9rem; margin-top:6px;">Your Person 🌍</p>
+      <p style="margin-top:10px;"><span class="big-heart">❤️</span></p>
+    </div>
+
+    <button class="confetti-btn" onclick="launchConfetti()">
+      🎉 Celebrate Surviving Today!
+    </button>
+  </div>
+</div>
+
+<script>
+// Floating background emojis
+const emojis = ['🌸','✨','💕','🌈','⭐','🎀','🌺','💫','🍀','🦋'];
+const floaters = document.getElementById('floaters');
+for (let i = 0; i < 22; i++) {
+  const el = document.createElement('div');
+  el.className = 'floater';
+  el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+  el.style.left = Math.random() * 100 + 'vw';
+  el.style.animationDuration = (8 + Math.random() * 14) + 's';
+  el.style.animationDelay = (Math.random() * 12) + 's';
+  el.style.fontSize = (1 + Math.random() * 1.5) + 'rem';
+  floaters.appendChild(el);
+}
+
+// Open letter
+function openLetter() {
+  const env = document.getElementById('envelope-screen');
+  const letter = document.getElementById('letter-screen');
+  env.classList.add('hide');
+  setTimeout(() => {
+    env.style.display = 'none';
+    letter.classList.add('show');
+    revealSections();
+  }, 800);
+}
+
+// Reveal sections with delay
+function revealSections() {
+  const sections = document.querySelectorAll('.section');
+  sections.forEach((s, i) => {
+    setTimeout(() => s.classList.add('visible'), 300 + i * 220);
+  });
+}
+
+// Confetti
+const canvas = document.getElementById('confetti-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function launchConfetti() {
+  const colors = ['#ff6b8a','#ffe066','#7ee8c0','#ffb347','#c9b3ff','#ff99bb','#66ddff'];
+  for (let i = 0; i < 160; i++) {
+    particles.push({
+      x: Math.random() * canvas.width,
+      y: -20,
+      vx: (Math.random() - 0.5) * 5,
+      vy: 2 + Math.random() * 5,
+      size: 6 + Math.random() * 8,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * 360,
+      rotV: (Math.random() - 0.5) * 8,
+      shape: Math.random() > 0.5 ? 'rect' : 'circle',
+      life: 1
+    });
+  }
+  if (particles.length > 0) animateConfetti();
+}
+
+function animateConfetti() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles = particles.filter(p => p.life > 0);
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.12;
+    p.rot += p.rotV;
+    p.life -= 0.008;
+    ctx.save();
+    ctx.globalAlpha = p.life;
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot * Math.PI / 180);
+    ctx.fillStyle = p.color;
+    if (p.shape === 'rect') {
+      ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+    } else {
+      ctx.beginPath();
+      ctx.arc(0, 0, p.size/2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  });
+  if (particles.length > 0) requestAnimationFrame(animateConfetti);
+}
+</script>
+</body>
+</html>
